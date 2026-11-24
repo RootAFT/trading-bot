@@ -146,6 +146,11 @@ def main():
         data = {t: loaded[t] for t in TICKERS}
     else:
         data = fetch_prices()
+        # If run before today's close, drop today's unfinished price bar so it isn't treated as final
+        now_ny = pd.Timestamp.now(tz="America/New_York")
+        if now_ny.hour * 60 + now_ny.minute < 16 * 60 + 30:
+            today = pd.Timestamp(now_ny.date())
+            data = {t: d[d.index < today] for t, d in data.items()}
     os.makedirs(a.state, exist_ok=True)
     dates = sorted(set().union(*[d.index for d in data.values()]))
     states = {}
