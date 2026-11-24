@@ -1,0 +1,4 @@
+data/
+fake/
+__pycache__/
+*.pyc
