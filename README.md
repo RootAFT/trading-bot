@@ -6,6 +6,8 @@ Tests simple swing-trading rules on 10 years of daily prices before any real mon
 - `backtest.py` — the trading rules and the simulator
 - `run_tests.py` — runs every rule variant and compares them with buy-and-hold
 - `results.csv` — results from the Nov 2016 – Nov 2026 run
+- `paper_trade.py` — the paper trader (fake money, live prices)
+- `paper/` — paper trading results, updated every weekday
 - `data/` — price files (not saved in the repo; download from nasdaq.com → Historical Quotes)
 
 ## Rules tested
@@ -30,6 +32,16 @@ python run_tests.py
 ```
 Put the price CSVs in `data/` named `SPY.csv`, `QQQ.csv`, `AAPL.csv`, `MSFT.csv` and `NVDA.csv`.
 
-## Next steps
-1. Paper trade the best version for about a month
-2. Connect to Robinhood's agentic trading account only after that
+## Paper trading (step 2), started 2026-11-23
+`paper_trade.py` runs two strategies on live daily prices with fake money ($500 each):
+- **Best overall:** momentum, +5% / −3%, all 5 tickers
+- **Fastest recently:** buy the dip, +5% / −5%, all 5 tickers
+
+GitHub runs it automatically every weekday after the market closes
+(`.github/workflows/paper-trade.yml`) and saves the results in `paper/`.
+**Open `paper/summary.md` to see how it is doing.** Trading stops completely if an account falls to $400.
+
+To run it by hand: GitHub → Actions → Paper trade → Run workflow.
+
+## Next step
+After 3–4 weeks of paper trading, decide whether to connect Robinhood's agentic trading account.
