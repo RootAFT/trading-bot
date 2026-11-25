@@ -2,10 +2,19 @@
  "cash": 500.0,
  "pos": null,
  "pending": null,
- "last_date": null,
+ "last_date": "2026-11-24",
  "start": "2026-11-23",
  "day_loss": {},
  "halted": false,
  "trades": [],
- "equity": []
+ "equity": [
+  [
+   "2026-11-23",
+   500.0
+  ],
+  [
+   "2026-11-24",
+   500.0
+  ]
+ ]
 }
