@@ -1,1 +1,2 @@
-
+ticker,entry,exit,entry_px,exit_px,pnl,ret,why
+AAPL,2026-11-30,2026-12-01,359.23,348.45,-15.24,-3.0%,stop
