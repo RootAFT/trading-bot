@@ -36,12 +36,20 @@ Put the price CSVs in `data/` named `SPY.csv`, `QQQ.csv`, `AAPL.csv`, `MSFT.csv`
 `paper_trade.py` runs two strategies on live daily prices with fake money ($500 each):
 - **Best overall:** momentum, +5% / −3%, all 5 tickers
 - **Fastest recently:** buy the dip, +5% / −5%, all 5 tickers
+- **Dip + market filter:** same as above, but only buys when SPY is above its 200-day average (added 2026-12-23)
 
 GitHub runs it automatically every weekday after the market closes
 (`.github/workflows/paper-trade.yml`) and saves the results in `paper/`.
 **Open `paper/summary.md` to see how it is doing.** Trading stops completely if an account falls to $400.
 
 To run it by hand: GitHub → Actions → Paper trade → Run workflow.
+
+## Extra rules tested (2026-12-23)
+`filters.py` tested three extra rules on 10 years of data (results in `filter_results.csv`):
+- **Market filter** (only buy when SPY is above its 200-day average): helped buy-the-dip ($839 → $988, worst drop -28% → -20%) but hurt momentum ($1,094 → $851)
+- **Cooldown** (no rebuying a stock within 14 days): no help
+- **Earnings blackout** (skip AAPL/MSFT/NVDA before earnings, approximate dates): mixed, not reliable
+Only "Dip + market filter" was added to paper trading, replayed from 2026-11-23.
 
 ## Next step
 After 3–4 weeks of paper trading, decide whether to connect Robinhood's agentic trading account.

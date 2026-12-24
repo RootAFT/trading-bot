@@ -19,6 +19,8 @@ TICKERS = ["SPY", "QQQ", "AAPL", "MSFT", "NVDA"]
 STRATEGIES = {
     "momentum_5_3": dict(label="Best overall: momentum, +5% / -3%", kind="momentum", target=0.05, stop=0.03),
     "dip_5_5": dict(label="Fastest recently: buy the dip, +5% / -5%", kind="dip", target=0.05, stop=0.05),
+    # Added 2026-12-23 after testing extra rules; replayed from the same start date as the others
+    "dip_5_5_mkt": dict(label="Dip + market filter, +5% / -5%", kind="dip", target=0.05, stop=0.05, market=True),
 }
 START_DATE = "2026-11-23"
 HALT_BELOW = 400.0  # stop trading completely once the account is down $100
@@ -158,6 +160,10 @@ def main():
         path = os.path.join(a.state, f"state_{name}.json")
         s = json.load(open(path)) if os.path.exists(path) else new_state(a.start)
         sig = {t: bt.signals(d, cfg["kind"]) for t, d in data.items()}
+        if cfg.get("market"):  # only buy when SPY closes above its 200-day average
+            spy = data["SPY"]["Close"]
+            ok = spy > spy.rolling(200).mean()
+            sig = {t: s & ok.reindex(s.index, fill_value=False) for t, s in sig.items()}
         for day in dates:
             if day < pd.Timestamp(s["start"]):
                 continue
