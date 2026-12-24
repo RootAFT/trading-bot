@@ -1,2 +1,3 @@
 ticker,entry,exit,entry_px,exit_px,pnl,ret,why
 AAPL,2026-12-03,2026-12-10,349.57,341.43,-11.89,-2.4%,time
+AAPL,2026-12-14,2026-12-21,339.9,342.01,2.78,0.6%,time
