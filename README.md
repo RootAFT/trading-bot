@@ -51,5 +51,12 @@ To run it by hand: GitHub → Actions → Paper trade → Run workflow.
 - **Earnings blackout** (skip AAPL/MSFT/NVDA before earnings, approximate dates): mixed, not reliable
 Only "Dip + market filter" was added to paper trading, replayed from 2026-11-23.
 
+## "Small dips, small gains" tested (2026-12-23)
+`small_moves.py` tested buying small dips in an uptrend (SPY above its 50-day average) with small targets
+(+1.5% to +3%), stops of -2% or -3% and a 3-day limit; in a downtrend it either sat in cash or bought a
+simulated inverse S&P 500 fund. Results in `small_moves_results.csv`.
+**All 24 versions lost money** over 10 years (best: $500 → $498). The edge per trade was about the same
+size as trading costs, and the inverse fund lost money in every version. Not added to paper trading.
+
 ## Next step
 After 3–4 weeks of paper trading, decide whether to connect Robinhood's agentic trading account.
