@@ -1,13 +1,13 @@
 # Paper trading (fake money, started 2026-11-23 with $500)
 
-Last updated with prices from **2026-12-23**.
+Last updated with prices from **2026-12-24**.
 
 | Strategy | Account value | Return | Trades | Win rate | Open trade | Buying next open |
 |---|---|---|---|---|---|---|
-| Best overall: momentum, +5% / -3% | $482.63 | -3.5% | 1 | 0% | QQQ since 2026-12-21 | - |
+| Best overall: momentum, +5% / -3% | $485.18 | -3.0% | 1 | 0% | QQQ since 2026-12-21 | - |
 | Fastest recently: buy the dip, +5% / -5% | $490.89 | -1.8% | 2 | 50% | none | - |
 | Dip + market filter, +5% / -5% | $487.98 | -2.4% | 1 | 0% | none | - |
-| Benchmark: buy SPY and hold | $508.41 | +1.7% | 1 | - | SPY | - |
+| Benchmark: buy SPY and hold | $512.42 | +2.5% | 1 | - | SPY | - |
 
 ## Recent trades: Best overall: momentum, +5% / -3%
 
