@@ -1,13 +1,13 @@
 # Paper trading (fake money, started 2026-11-23 with $500)
 
-Last updated with prices from **2026-12-30**.
+Last updated with prices from **2026-12-31**.
 
 | Strategy | Account value | Return | Trades | Win rate | Open trade | Buying next open |
 |---|---|---|---|---|---|---|
 | Best overall: momentum, +5% / -3% | $480.58 | -3.9% | 2 | 0% | none | - |
-| Fastest recently: buy the dip, +5% / -5% | $490.89 | -1.8% | 2 | 50% | none | AAPL |
+| Fastest recently: buy the dip, +5% / -5% | $486.88 | -2.6% | 2 | 50% | AAPL since 2026-12-31 | - |
 | Dip + market filter, +5% / -5% | $487.98 | -2.4% | 1 | 0% | none | - |
-| Benchmark: buy SPY and hold | $505.07 | +1.0% | 1 | - | SPY | - |
+| Benchmark: buy SPY and hold | $500.78 | +0.2% | 1 | - | SPY | - |
 
 ## Recent trades: Best overall: momentum, +5% / -3%
 
